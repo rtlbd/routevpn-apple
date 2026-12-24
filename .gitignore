@@ -20,6 +20,7 @@ DerivedData
 !default.perspectivev3
 xcuserdata
 *.xcscheme
+!RouteVPN.xcscheme
 
 ## Other
 *.xccheckout

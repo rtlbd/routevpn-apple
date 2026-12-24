@@ -7,7 +7,7 @@
 | `App/` | The SwiftUI app: screens, Keychain, the VPN profile (`Platform/RouteTunnel.swift`), texts, icons |
 | `scripts/` | `check-strings.py` (texts in both languages), `screenshots.sh` (demo mode in a simulator) |
 
-The Xcode target `WireGuardiOS` compiles `Core/` and `App/` together with the engine's configuration
+The Xcode target `WireGuardiOS` (scheme `RouteVPN`) compiles `Core/` and `App/` together with the engine's configuration
 parser; the tunnel itself is the extension target `WireGuardNetworkExtensioniOS`, taken from
 amneziawg-apple. New files must be added to the target in Xcode. Go 1.27 is needed for the engine.
 

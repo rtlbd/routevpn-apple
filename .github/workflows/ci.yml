@@ -42,7 +42,7 @@ jobs:
       - name: Build for the simulator
         run: |
           set -o pipefail
-          xcodebuild build -project WireGuard.xcodeproj -scheme WireGuardiOS -configuration Debug \
+          xcodebuild build -project WireGuard.xcodeproj -scheme RouteVPN -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/simulator \
             ARCHS=arm64 CODE_SIGNING_ALLOWED=NO 2>&1 | tee simulator.log | grep -E 'error:|warning: .*RouteVPN/|\*\* BUILD' || { tail -60 simulator.log; exit 1; }
       - name: Take screenshots
@@ -50,7 +50,7 @@ jobs:
       - name: Build for iPhone (unsigned)
         run: |
           set -o pipefail
-          xcodebuild build -project WireGuard.xcodeproj -scheme WireGuardiOS -configuration Release \
+          xcodebuild build -project WireGuard.xcodeproj -scheme RouteVPN -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath build/device \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee device.log | grep -E 'error:|\*\* BUILD' || { tail -60 device.log; exit 1; }
       - name: Keep the screenshots and logs
