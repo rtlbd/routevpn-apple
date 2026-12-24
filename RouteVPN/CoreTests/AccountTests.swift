@@ -119,7 +119,7 @@ final class AccountTests: XCTestCase {
             switch request.route {
             case "POST /auth/refresh": return .init(json: #"{"data":\#(tokens(1))}"#)
             case "POST /devices": return .init(status: 201, json: #"{"data":{"id":"d1","name":"iPhone"}}"#)
-            case "GET /vpn/connections/c1" where earlier == 1: return .init(json: connected)
+            case "GET /vpn/connections/c1" where earlier >= 1: return .init(json: connected)
             default: return .init(status: 202, json: #"{"data":{"id":"c1","status":"provisioning"}}"#)
             }
         }
