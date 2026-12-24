@@ -1,10 +1,10 @@
 // Developer.xcconfig
 
-// You Apple developer account's Team ID
-DEVELOPMENT_TEAM = X7UJ388FXK
+// The Team ID of RouteVPN's Apple developer account; until it is set, builds are unsigned.
+DEVELOPMENT_TEAM =
 
 // The bundle identifier of the apps.
 // Should be an app id created at developer.apple.com
 // with Network Extensions capabilty.
-APP_ID_IOS = org.amnezia.awg
+APP_ID_IOS = com.rtlbd.ios
 APP_ID_MACOS = org.amnezia.awg

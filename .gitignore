@@ -46,3 +46,7 @@ output
 
 # Vim
 .*.sw*
+
+# CI logs and screenshots
+/*.log
+/screenshots/

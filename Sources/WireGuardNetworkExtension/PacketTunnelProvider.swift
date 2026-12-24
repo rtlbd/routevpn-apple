@@ -37,29 +37,6 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         wg_log(.info, message: "Config summary: addresses=\(addressStrings) dns=\(dnsStrings) mtu=\(mtuString) peers=\(peersSummary)")
     }
 
-    private func logRuntimeConfigSummary(_ settings: String) {
-        var peerCount = 0
-        var handshakeValues = [String]()
-        var rxValues = [String]()
-        var txValues = [String]()
-        let handshakePrefix = "last_handshake_time_sec="
-        let rxPrefix = "rx_bytes="
-        let txPrefix = "tx_bytes="
-        for line in settings.split(separator: "\n") {
-            if line.hasPrefix("public_key=") {
-                peerCount += 1
-            } else if line.hasPrefix(handshakePrefix) {
-                handshakeValues.append(String(line.dropFirst(handshakePrefix.count)))
-            } else if line.hasPrefix(rxPrefix) {
-                rxValues.append(String(line.dropFirst(rxPrefix.count)))
-            } else if line.hasPrefix(txPrefix) {
-                txValues.append(String(line.dropFirst(txPrefix.count)))
-            }
-        }
-        wg_log(.debug, message: "Runtime config summary: peers=\(peerCount) last_handshake_time_sec=\(handshakeValues) rx_bytes=\(rxValues) tx_bytes=\(txValues)")
-    }
-
-
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         let activationAttemptId = options?["activationAttemptId"] as? String
         let errorNotifier = ErrorNotifier(activationAttemptId: activationAttemptId)
@@ -146,16 +123,12 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)? = nil) {
         guard let completionHandler = completionHandler else { return }
 
-        wg_log(.debug, message: "handleAppMessage: received \(messageData.count) bytes")
         if messageData.count == 1 && messageData[0] == 0 {
-            wg_log(.debug, message: "handleAppMessage: runtime configuration requested")
-            adapter.getRuntimeConfiguration { [weak self] settings in
+            // Asked for every second while the app is open: not logged.
+            adapter.getRuntimeConfiguration { settings in
                 var data: Data?
                 if let settings = settings {
-                    self?.logRuntimeConfigSummary(settings)
                     data = settings.data(using: .utf8)!
-                } else {
-                    wg_log(.debug, message: "handleAppMessage: runtime configuration unavailable")
                 }
                 completionHandler(data)
             }
