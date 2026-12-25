@@ -1,3 +1,7 @@
+//go:build !ios
+
+// RouteVPN for iOS does not use Xray, and a tunnel extension there has little memory.
+
 package main
 
 /*

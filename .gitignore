@@ -20,6 +20,7 @@ DerivedData
 !default.perspectivev3
 xcuserdata
 *.xcscheme
+!RouteVPN.xcscheme
 
 ## Other
 *.xccheckout
@@ -46,3 +47,7 @@ output
 
 # Vim
 .*.sw*
+
+# CI logs and screenshots
+/*.log
+/screenshots/
