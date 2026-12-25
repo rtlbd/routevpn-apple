@@ -340,7 +340,7 @@ private struct CodeField: View {
                     .textContentType(.oneTimeCode)
                     .focused($focused)
                     .foregroundColor(.clear)
-                    .accentColor(.clear)
+                    .tint(.clear)
                     .frame(minHeight: 58)
                     .accessibilityLabel(tr("auth_otp_code_description"))
             }
