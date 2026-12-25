@@ -160,8 +160,10 @@
 		CAE7217272A79B93C8354EFD /* RouteTunnel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14A00507249CFC5C0480A8D /* RouteTunnel.swift */; };
 		CECE0E3FEA57F70CB591A0D1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E3ADA89A0FFF0689EC470E9A /* Assets.xcassets */; };
 		DBE7CDE5A808FDF7230E2214 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1047EFA25CA40A92B014227A /* PrivacyInfo.xcprivacy */; };
+		A98839AA5BC0DE0204852257 /* licences.txt in Resources */ = {isa = PBXBuildFile; fileRef = 84F9C48C3154B9A102EBBB76 /* licences.txt */; };
 		56DF680E829A8390E1869CB6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0A6A8382DD1DF7F6C7DFD805 /* Localizable.strings */; };
 		7969AF60BE36535691FE4A28 /* RouteVPNApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF907B29D9CDF7E7EBAC3F89 /* RouteVPNApp.swift */; };
+		959FC3B47FC043D85CEBFED5 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393C10AA4746E339EE3604D2 /* AboutView.swift */; };
 		21A865E49CF790066B0EA418 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14CD9AB49F9F3CB2E205778F /* AuthView.swift */; };
 		70335928F8EEC6E8CDD7D3AF /* DevicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9167781B0179B5F68A0EE8BB /* DevicesView.swift */; };
 		793DC447DF6F8000B5594682 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2D451AA18FC2AF9C4389E9 /* HomeView.swift */; };
@@ -169,6 +171,8 @@
 		E5A8BA2A0900B7DE185A19A5 /* LogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE98CD596B2F9E6CE42A831F /* LogsView.swift */; };
 		321F4658564FB650FE250005 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC691C2D3314031C24AA5F3C /* MainView.swift */; };
 		E286A29325599F0E09A062F3 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E52C2023D9F99DE0BA903A /* MenuView.swift */; };
+		E5401AB0478A679C049DD06B /* PageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87441854087CC0EFEFB100C4 /* PageView.swift */; };
+		BD10D8121AAA1CEDBDC358DF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA55CFF2A2A2889EB6C70FB /* SettingsView.swift */; };
 		3B0D38E7134A227CE4DC0A52 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89838E6066F4598C8D99FD88 /* L10n.swift */; };
 		DEE56CCA41AFFFB8265A6B18 /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D08A6C419280C8922A1A44 /* Style.swift */; };
 		0D6131FDAE2D2E88B6BA44B8 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FCD52B20E33CB6224B9805C /* APIClient.swift */; };
@@ -183,6 +187,7 @@
 		CA4875F896C0B1A2845AC625 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7F04208567850C28F8D5C4 /* Stores.swift */; };
 		5107604A2FE1091904BBBC15 /* AuthFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784E7CD16A5EADBAACD785ED /* AuthFlow.swift */; };
 		A45711E73662136A51EC9E60 /* AuthValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 923705049868A917E0D8FC2B /* AuthValidator.swift */; };
+		C0BC297DCAE44EDBF3F98AEB /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7426768C5D37DE069F82FF93 /* Pages.swift */; };
 		8BDA87A0AA0EE07F81E53905 /* Texts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCEB3876659E91466750677 /* Texts.swift */; };
 		6E7B2EA8B30B3BA0CE86FD93 /* LocationOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31304789761DE38CBBB88FA6 /* LocationOption.swift */; };
 		CAE0E31108FC477B06B98BD1 /* RouteConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69578A5EF7CCBC9EAC1B7704 /* RouteConfig.swift */; };
@@ -415,10 +420,12 @@
 		B14A00507249CFC5C0480A8D /* RouteTunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteTunnel.swift; sourceTree = "<group>"; };
 		E3ADA89A0FFF0689EC470E9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1047EFA25CA40A92B014227A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		84F9C48C3154B9A102EBBB76 /* licences.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = licences.txt; sourceTree = "<group>"; };
 		1A0B1FFC4C0F3F6D96A33DBC /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/Localizable.strings; sourceTree = "<group>"; };
 		72961B66F3320C2D0382D051 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		445FE6E9DA4868097A469131 /* RouteVPN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RouteVPN.entitlements; sourceTree = "<group>"; };
 		AF907B29D9CDF7E7EBAC3F89 /* RouteVPNApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteVPNApp.swift; sourceTree = "<group>"; };
+		393C10AA4746E339EE3604D2 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		14CD9AB49F9F3CB2E205778F /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		9167781B0179B5F68A0EE8BB /* DevicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesView.swift; sourceTree = "<group>"; };
 		FE2D451AA18FC2AF9C4389E9 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -426,6 +433,8 @@
 		EE98CD596B2F9E6CE42A831F /* LogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsView.swift; sourceTree = "<group>"; };
 		BC691C2D3314031C24AA5F3C /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		99E52C2023D9F99DE0BA903A /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		87441854087CC0EFEFB100C4 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
+		1FA55CFF2A2A2889EB6C70FB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		89838E6066F4598C8D99FD88 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		C7D08A6C419280C8922A1A44 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
 		1FCD52B20E33CB6224B9805C /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
@@ -440,6 +449,7 @@
 		1D7F04208567850C28F8D5C4 /* Stores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stores.swift; sourceTree = "<group>"; };
 		784E7CD16A5EADBAACD785ED /* AuthFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthFlow.swift; sourceTree = "<group>"; };
 		923705049868A917E0D8FC2B /* AuthValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthValidator.swift; sourceTree = "<group>"; };
+		7426768C5D37DE069F82FF93 /* Pages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pages.swift; sourceTree = "<group>"; };
 		3CCEB3876659E91466750677 /* Texts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Texts.swift; sourceTree = "<group>"; };
 		31304789761DE38CBBB88FA6 /* LocationOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationOption.swift; sourceTree = "<group>"; };
 		69578A5EF7CCBC9EAC1B7704 /* RouteConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteConfig.swift; sourceTree = "<group>"; };
@@ -839,6 +849,7 @@
 			children = (
 				E3ADA89A0FFF0689EC470E9A /* Assets.xcassets */,
 				1047EFA25CA40A92B014227A /* PrivacyInfo.xcprivacy */,
+				84F9C48C3154B9A102EBBB76 /* licences.txt */,
 				0A6A8382DD1DF7F6C7DFD805 /* Localizable.strings */,
 			);
 			path = Resources;
@@ -847,6 +858,7 @@
 		A58A4DA3F3C176A89F83B8A0 /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				393C10AA4746E339EE3604D2 /* AboutView.swift */,
 				14CD9AB49F9F3CB2E205778F /* AuthView.swift */,
 				9167781B0179B5F68A0EE8BB /* DevicesView.swift */,
 				FE2D451AA18FC2AF9C4389E9 /* HomeView.swift */,
@@ -854,6 +866,8 @@
 				EE98CD596B2F9E6CE42A831F /* LogsView.swift */,
 				BC691C2D3314031C24AA5F3C /* MainView.swift */,
 				99E52C2023D9F99DE0BA903A /* MenuView.swift */,
+				87441854087CC0EFEFB100C4 /* PageView.swift */,
+				1FA55CFF2A2A2889EB6C70FB /* SettingsView.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -916,6 +930,14 @@
 			path = Auth;
 			sourceTree = "<group>";
 		};
+		6787C4AD0E4B1148DBB89FB0 /* Pages */ = {
+			isa = PBXGroup;
+			children = (
+				7426768C5D37DE069F82FF93 /* Pages.swift */,
+			);
+			path = Pages;
+			sourceTree = "<group>";
+		};
 		1AD9EE1E77D084F4AC0800B1 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
@@ -941,6 +963,7 @@
 				186B5D61687F762B2480C244 /* API */,
 				7CF0A0443B27E85DBA47DF6B /* Account */,
 				CCFB39E61CD4B57EF397BD44 /* Auth */,
+				6787C4AD0E4B1148DBB89FB0 /* Pages */,
 				1AD9EE1E77D084F4AC0800B1 /* Presentation */,
 				CE251AE255DA4D76E7EABC6A /* VPN */,
 			);
@@ -1239,6 +1262,7 @@
 			files = (
 				CECE0E3FEA57F70CB591A0D1 /* Assets.xcassets in Resources */,
 				DBE7CDE5A808FDF7230E2214 /* PrivacyInfo.xcprivacy in Resources */,
+				A98839AA5BC0DE0204852257 /* licences.txt in Resources */,
 				56DF680E829A8390E1869CB6 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1563,6 +1587,7 @@
 				A52E5B89CD3B2408C9C42B66 /* KeychainStore.swift in Sources */,
 				CAE7217272A79B93C8354EFD /* RouteTunnel.swift in Sources */,
 				7969AF60BE36535691FE4A28 /* RouteVPNApp.swift in Sources */,
+				959FC3B47FC043D85CEBFED5 /* AboutView.swift in Sources */,
 				21A865E49CF790066B0EA418 /* AuthView.swift in Sources */,
 				70335928F8EEC6E8CDD7D3AF /* DevicesView.swift in Sources */,
 				793DC447DF6F8000B5594682 /* HomeView.swift in Sources */,
@@ -1570,6 +1595,8 @@
 				E5A8BA2A0900B7DE185A19A5 /* LogsView.swift in Sources */,
 				321F4658564FB650FE250005 /* MainView.swift in Sources */,
 				E286A29325599F0E09A062F3 /* MenuView.swift in Sources */,
+				E5401AB0478A679C049DD06B /* PageView.swift in Sources */,
+				BD10D8121AAA1CEDBDC358DF /* SettingsView.swift in Sources */,
 				3B0D38E7134A227CE4DC0A52 /* L10n.swift in Sources */,
 				DEE56CCA41AFFFB8265A6B18 /* Style.swift in Sources */,
 				0D6131FDAE2D2E88B6BA44B8 /* APIClient.swift in Sources */,
@@ -1584,6 +1611,7 @@
 				CA4875F896C0B1A2845AC625 /* Stores.swift in Sources */,
 				5107604A2FE1091904BBBC15 /* AuthFlow.swift in Sources */,
 				A45711E73662136A51EC9E60 /* AuthValidator.swift in Sources */,
+				C0BC297DCAE44EDBF3F98AEB /* Pages.swift in Sources */,
 				8BDA87A0AA0EE07F81E53905 /* Texts.swift in Sources */,
 				6E7B2EA8B30B3BA0CE86FD93 /* LocationOption.swift in Sources */,
 				CAE0E31108FC477B06B98BD1 /* RouteConfig.swift in Sources */,

@@ -129,6 +129,19 @@ extension View {
         modifier(Card(radius: radius))
     }
 
+    /// The content of a screen opened from the menu.
+    func screenColumn() -> some View {
+        padding(.horizontal, 16).padding(.bottom, MainView.barSpace).column()
+    }
+
+    /// The background and title of a screen opened from the menu.
+    func screen(title: String) -> some View {
+        foregroundColor(Palette.text)
+            .background(Palette.background.ignoresSafeArea())
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+    }
+
     /// One centred column on an iPad.
     func column() -> some View {
         frame(maxWidth: 480).frame(maxWidth: .infinity)

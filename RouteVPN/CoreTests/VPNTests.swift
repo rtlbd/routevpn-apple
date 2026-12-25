@@ -75,6 +75,11 @@ final class VPNLogicTests: XCTestCase {
             let size = VPNFormat.dataSize(bytes, locale: english)
             XCTAssertEqual(size.value + " " + size.unit, text)
         }
+        let bengali = Locale(identifier: "bn@numbers=beng")
+        XCTAssertEqual(VPNFormat.date("2027-01-11T00:00:00Z", locale: bengali, timeZone: utc)?.prefix(3), "১১ ")
+        XCTAssertEqual(VPNFormat.duration(3725, locale: bengali), "০১:০২:০৫")
+        XCTAssertEqual(VPNFormat.dataSize(400, locale: bengali).value, "০.৪")
+        XCTAssertEqual(String(format: "%1$ld / %2$ld", locale: bengali, arguments: [2, 3]), "২ / ৩")
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = utc
         let today = try XCTUnwrap(APIDate.parse("2027-01-08T20:00:00Z"))

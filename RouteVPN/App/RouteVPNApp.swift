@@ -33,7 +33,7 @@ struct RootView: View {
             case .launching:
                 Image("logo").resizable().frame(width: 88, height: 88).accessibilityHidden(true)
             case .signedOut(let flow):
-                AuthView(flow: flow)
+                AuthView(flow: flow, pages: model.pages)
             case .signedIn(let main):
                 MainView(main: main, vpn: main.vpn)
             }

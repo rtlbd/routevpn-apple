@@ -6,6 +6,7 @@ import SwiftUI
 /// goes away with the screen.
 struct AuthView: View {
     @ObservedObject var flow: AuthFlow
+    let pages: Pages
 
     var body: some View {
         GeometryReader { space in
@@ -17,7 +18,7 @@ struct AuthView: View {
                     case .password(let email):
                         PasswordScreen(flow: flow, email: email)
                     case .register(let email):
-                        RegisterScreen(flow: flow, checkedEmail: email, email: email)
+                        RegisterScreen(flow: flow, pages: pages, checkedEmail: email, email: email)
                     case .verifyEmail(let email):
                         CodeScreen(flow: flow, email: email)
                     case .forgot(let email):
@@ -252,6 +253,7 @@ private struct PasswordScreen: View {
 
 private struct RegisterScreen: View {
     @ObservedObject var flow: AuthFlow
+    let pages: Pages
     let checkedEmail: String
     @State private var name = ""
     @State var email: String
@@ -281,9 +283,55 @@ private struct RegisterScreen: View {
             PrimaryButton(title: tr("auth_register_action"), busy: flow.busy) {
                 Task { await flow.submitRegistration(name: name, email: email, password: password, confirmation: confirmation) }
             }
+            AcceptLine(pages: pages)
             PromptLink(prompt: tr("auth_have_account"), title: tr("auth_log_in"), action: flow.changeEmail)
         }
         .padding(.bottom, 24)
+    }
+}
+
+/// "By creating an account you accept the Terms and the Privacy Policy." Only what is written.
+private struct AcceptLine: View {
+    @ObservedObject var pages: Pages
+    @State private var opened: PageContent?
+
+    var body: some View {
+        let terms = pages.contents[.terms].map { _ in tr("page_terms_short") }
+        let privacy = pages.contents[.privacy].map { _ in tr("account_privacy") }
+        Group {
+            if let line = line(terms: terms, privacy: privacy) {
+                Text(line).font(.footnote).foregroundColor(Palette.secondary).multilineTextAlignment(.center)
+            } else {
+                Color.clear.frame(height: 0)
+            }
+        }
+        .environment(\.openURL, OpenURLAction { url in
+            opened = AppPage(rawValue: url.lastPathComponent).flatMap { pages.contents[$0] }
+            return .handled
+        })
+        .task { await pages.load() }
+        .sheet(item: $opened) { content in
+            NavigationView { PageView(content: content, closes: true) }
+                .navigationViewStyle(.stack).preferredColorScheme(.dark)
+        }
+    }
+
+    private func line(terms: String?, privacy: String?) -> AttributedString? {
+        var line: AttributedString
+        if let terms = terms, let privacy = privacy {
+            line = AttributedString(tr("page_accept_both", terms, privacy))
+        } else if let only = terms ?? privacy {
+            line = AttributedString(tr("page_accept_one", only))
+        } else {
+            return nil
+        }
+        for (name, page) in [(terms, AppPage.terms), (privacy, AppPage.privacy)] {
+            if let name = name, let range = line.range(of: name) {
+                line[range].link = URL(string: "page:/" + page.rawValue)
+                line[range].foregroundColor = Palette.link
+            }
+        }
+        return line
     }
 }
 

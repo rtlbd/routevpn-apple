@@ -14,7 +14,11 @@ class AppTunnel: ObservableObject, TunnelControl {
     }
 
     var onStatus: ((TunnelStatus) -> Void)?
+    /// The system brings the VPN back after a restart or a network change, until the user
+    /// disconnects. Used from the next connect; `applyAutoConnect` changes a running tunnel.
+    var autoConnect = false
 
+    func applyAutoConnect() async throws {}
     func refresh() async {}
     func prepare() async throws {}
     func start(config: String) async throws {}
@@ -100,6 +104,7 @@ final class RouteTunnel: AppTunnel {
             try await save(manager, reference: reference)
         }
         try await run(manager)
+        await enableOnDemand()
     }
 
     override func startSaved() async throws -> Bool {
@@ -107,10 +112,17 @@ final class RouteTunnel: AppTunnel {
         try await prepare()
         guard let manager = manager else { return false }
         try await run(manager)
+        await enableOnDemand()
         return true
     }
 
     override func stop() async {
+        // First: with On Demand on, the system would start it again at once.
+        do {
+            try await setOnDemand(false)
+        } catch {
+            log("could not turn off On Demand", error)
+        }
         guard let connection = manager?.connection, connection.status.isRunning else { return }
         connection.stopVPNTunnel()
         // The system normally needs well under a second.
@@ -131,7 +143,31 @@ final class RouteTunnel: AppTunnel {
         update()
     }
 
+    override func applyAutoConnect() async throws {
+        guard let connection = manager?.connection, connection.status.isRunning else { return }
+        try await setOnDemand(autoConnect)
+    }
+
     // MARK: - Internals
+
+    /// Only once the tunnel runs, so that a server that cannot be reached is not retried forever.
+    private func enableOnDemand() async {
+        guard autoConnect else { return }
+        do {
+            try await setOnDemand(true)
+        } catch {
+            // The VPN itself runs.
+            log("could not turn on On Demand", error)
+        }
+    }
+
+    private func setOnDemand(_ isOn: Bool) async throws {
+        guard let manager = manager, manager.isOnDemandEnabled != isOn else { return }
+        manager.onDemandRules = isOn ? [NEOnDemandRuleConnect()] : []
+        manager.isOnDemandEnabled = isOn
+        try await manager.saveToPreferences()
+        try await manager.loadFromPreferences()
+    }
 
     private func save(_ manager: NETunnelProviderManager, reference: Data?) async throws {
         guard let appID = Bundle.main.bundleIdentifier else { throw TunnelError.failed }

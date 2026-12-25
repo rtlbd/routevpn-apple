@@ -13,9 +13,9 @@ xcrun simctl bootstatus "$phone" -b >/dev/null
 xcrun simctl install "$phone" "$app"
 
 for language in en bn; do
-    for screen in login register password code reset home connected expired locations menu; do
+    for screen in login register password code reset home connected expired locations menu devices settings faq about; do
         xcrun simctl launch --terminate-running-process "$phone" $id -demo $screen -AppleLanguages "($language)" >/dev/null
-        sleep 4
+        sleep 5
         # Still running, not crashed. (Read whole: grep -q on the pipe would end launchctl early.)
         running=$(xcrun simctl spawn "$phone" launchctl list)
         if [[ $running != *"$id"* ]]; then

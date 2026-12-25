@@ -18,6 +18,7 @@ final class AppModel: ObservableObject {
     let tunnel: AppTunnel
     private let repository: AccountRepository
     private let local: LocalStore
+    let pages: Pages
     private var started = false
     /// Set while this app itself ends the session: the login screen waits until everything is
     /// cleaned up.
@@ -59,6 +60,8 @@ final class AppModel: ObservableObject {
             api: api, session: session, secrets: secrets, local: local,
             identity: DeviceIdentity(name: UIDevice.current.model, appVersion: version)
         )
+        pages = Pages(local: local) { [repository] in try await repository.page($0) }
+        tunnel.autoConnect = local.autoConnect
     }
 
     /// The app is in front (the phone is unlocked, so the Keychain can be read).
@@ -135,6 +138,20 @@ final class AppModel: ObservableObject {
         try await repository.removeDevice(id: id)
     }
 
+    var autoConnect: Bool { local.autoConnect }
+
+    func setAutoConnect(_ isOn: Bool) async throws {
+        let before = tunnel.autoConnect
+        tunnel.autoConnect = isOn
+        do {
+            try await tunnel.applyAutoConnect()
+            local.autoConnect = isOn
+        } catch {
+            tunnel.autoConnect = before
+            throw error
+        }
+    }
+
     func refreshProfile() async {
         _ = try? await repository.refreshProfile()
     }
@@ -142,15 +159,24 @@ final class AppModel: ObservableObject {
 
 enum MainTab { case home, menu }
 
+/// What opens from the menu.
+enum MenuPage: Hashable {
+    case devices, settings, about
+    case page(AppPage)
+}
+
 /// What the main screens share while an account is signed in.
 @MainActor
 final class MainModel: ObservableObject {
     @Published var user: AccountUser
     @Published var tab = MainTab.home
     @Published var showsLocations = false
+    @Published var menuPage: MenuPage?
+    @Published private(set) var autoConnect: Bool
 
     let vpn: VPNController
     let tunnel: AppTunnel
+    let pages: Pages
     private unowned let app: AppModel
 
     init(user: AccountUser, vpn: VPNController, tunnel: AppTunnel, app: AppModel) {
@@ -158,6 +184,8 @@ final class MainModel: ObservableObject {
         self.vpn = vpn
         self.tunnel = tunnel
         self.app = app
+        pages = app.pages
+        autoConnect = app.autoConnect
         #if DEBUG
         Demo.arrange(self)
         #endif
@@ -168,6 +196,12 @@ final class MainModel: ObservableObject {
     func devices() async throws -> [AccountDevice] { try await app.devices() }
     func removeDevice(id: String) async throws { try await app.removeDevice(id: id) }
     func refreshProfile() async { await app.refreshProfile() }
+
+    func setAutoConnect(_ isOn: Bool) async throws {
+        autoConnect = isOn
+        defer { autoConnect = app.autoConnect }
+        try await app.setAutoConnect(isOn)
+    }
 }
 
 enum AppInfo {

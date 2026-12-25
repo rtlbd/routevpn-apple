@@ -6,6 +6,7 @@ import SwiftUI
 struct MenuView: View {
     @ObservedObject var main: MainModel
     @ObservedObject var vpn: VPNController
+    @ObservedObject var pages: Pages
     @State private var asksSignOut = false
     @State private var deletes = false
     @State private var signingOut = false
@@ -15,18 +16,34 @@ struct MenuView: View {
             VStack(alignment: .leading, spacing: 0) {
                 profile
                 SectionTitle(text: tr("account_section_account"))
-                NavigationLink(destination: DevicesView(main: main, limitReached: false)) {
-                    MenuRow(icon: "devices", title: tr("account_devices"), value: usage, chevron: true)
+                VStack(spacing: 0) {
+                    link(.devices, icon: "devices", title: tr("account_devices"), value: usage) {
+                        DevicesView(main: main, limitReached: false)
+                    }
+                    RowDivider()
+                    link(.settings, icon: "settings", title: tr("account_settings")) { SettingsView(main: main) }
                 }
-                .buttonStyle(.plain).card(radius: 20)
-                SectionTitle(text: tr("account_section_help"))
-                NavigationLink(destination: LogsView()) {
-                    MenuRow(icon: "logs", title: tr("settings_logs_title"), detail: tr("settings_logs_summary"), chevron: true)
+                .card(radius: 20)
+                if pages.contents[.faq] != nil {
+                    SectionTitle(text: tr("account_section_help"))
+                    link(.faq, icon: "help").card(radius: 20)
                 }
-                .buttonStyle(.plain).card(radius: 20)
+                SectionTitle(text: tr("account_section_about"))
+                VStack(spacing: 0) {
+                    if pages.contents[.privacy] != nil {
+                        link(.privacy, icon: "privacy")
+                        RowDivider()
+                    }
+                    if pages.contents[.terms] != nil {
+                        link(.terms, icon: "terms")
+                        RowDivider()
+                    }
+                    link(.about, icon: "info", title: tr("about_title")) { AboutView() }
+                }
+                .card(radius: 20)
                 VStack(spacing: 0) {
                     Button { asksSignOut = true } label: { MenuRow(icon: "logout", title: tr("account_log_out")) }
-                    Rectangle().fill(Palette.border).frame(height: 1).padding(.leading, 64)
+                    RowDivider()
                     Button { deletes = true } label: { MenuRow(icon: "delete", title: tr("account_delete"), danger: true) }
                 }
                 .buttonStyle(.plain).card(radius: 20).padding(.top, 22)
@@ -42,6 +59,7 @@ struct MenuView: View {
         .navigationBarTitleDisplayMode(.inline)
         .overlay { if signingOut { BusyOverlay(text: tr("account_signing_out")) } }
         .task { await main.refreshProfile() }
+        .task { await pages.load() }
         .alert(tr("account_log_out_title"), isPresented: $asksSignOut) {
             Button(tr("routevpn_cancel"), role: .cancel) {}
             Button(tr("account_log_out"), role: .destructive) {
@@ -52,6 +70,21 @@ struct MenuView: View {
             Text(tr("account_log_out_message"))
         }
         .sheet(isPresented: $deletes) { DeleteAccountView(main: main) }
+    }
+
+    private func link<Destination: View>(
+        _ page: MenuPage, icon: String, title: String, value: String = "", @ViewBuilder destination: () -> Destination
+    ) -> some View {
+        NavigationLink(destination: destination(), tag: page, selection: $main.menuPage) {
+            MenuRow(icon: icon, title: title, value: value, chevron: true)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func link(_ page: AppPage, icon: String) -> some View {
+        link(.page(page), icon: icon, title: page.title) {
+            if let content = pages.contents[page] { PageView(content: content) }
+        }
     }
 
     private var usage: String {
@@ -131,7 +164,13 @@ struct SectionTitle: View {
     }
 }
 
-private struct MenuRow: View {
+struct RowDivider: View {
+    var body: some View {
+        Rectangle().fill(Palette.border).frame(height: 1).padding(.leading, 64)
+    }
+}
+
+struct MenuRow: View {
     let icon: String
     let title: String
     var detail: String?

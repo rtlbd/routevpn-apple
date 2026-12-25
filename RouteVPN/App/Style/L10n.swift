@@ -9,8 +9,11 @@ func tr(_ key: String, _ arguments: CVarArg...) -> String {
 }
 
 enum L10n {
-    /// The language the app is shown in (dates and digits follow it, not the phone's region).
-    static let locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+    static let isBengali = Bundle.main.preferredLocalizations.first == "bn"
+
+    /// The language the app is shown in (dates and digits follow it, not the phone's region), with
+    /// Bengali digits in Bengali as on Android.
+    static let locale = Locale(identifier: isBengali ? "bn@numbers=beng" : "en")
 
     /// `key_one` or `key_other`.
     static func plural(_ key: String, _ count: Int) -> String {
@@ -56,6 +59,20 @@ enum L10n {
     /// "22 Jan 2027", or an empty text without a date.
     static func date(_ iso: String?) -> String {
         VPNFormat.date(iso, locale: locale) ?? ""
+    }
+}
+
+extension LocalText {
+    var text: String { text(bengali: L10n.isBengali) }
+}
+
+extension AppPage {
+    var title: String {
+        switch self {
+        case .faq: return tr("account_faq")
+        case .privacy: return tr("account_privacy")
+        case .terms: return tr("account_terms")
+        }
     }
 }
 

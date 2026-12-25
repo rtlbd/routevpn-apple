@@ -248,6 +248,13 @@ actor AccountRepository {
         local.snapshot = snapshot
     }
 
+    // MARK: - Pages
+
+    /// A page written in the Core; no session needed. 404 when it is not written.
+    func page(_ page: AppPage) async throws -> PageContent {
+        try await api.value(PageContent.self, "GET", "app/pages/" + page.rawValue, auth: .none)
+    }
+
     // MARK: - VPN
 
     /// A configuration for this phone in `location` (AUTO or a region code). Registers the phone

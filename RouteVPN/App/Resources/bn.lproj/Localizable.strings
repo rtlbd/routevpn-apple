@@ -1,4 +1,7 @@
 /* RouteVPN texts. The same keys in every language (scripts/check-strings.py). */
+"about_licences" = "ওপেন-সোর্স লাইসেন্স";
+"about_licences_summary" = "RouteVPN যে সফটওয়্যার দিয়ে তৈরি";
+"about_title" = "RouteVPN সম্পর্কে";
 "account_active_until" = "%1$@ পর্যন্ত সক্রিয়";
 "account_card_subtitle" = "প্রিপেইড কার্ড অ্যাকাউন্ট";
 "account_card_title" = "কার্ড ••••%1$@";
@@ -14,6 +17,7 @@
 "account_devices" = "ডিভাইস";
 "account_devices_usage" = "%2$ld-টির মধ্যে %1$ld-টি";
 "account_ended_on" = "%1$@ তারিখে শেষ হয়েছে";
+"account_faq" = "সাধারণ জিজ্ঞাসা";
 "account_log_out" = "লগ আউট";
 "account_log_out_message" = "এই ফোনে VPN বিচ্ছিন্ন হবে এবং ফোনটি আপনার অ্যাকাউন্ট থেকে সরিয়ে দেওয়া হবে।";
 "account_log_out_title" = "লগ আউট করবেন?";
@@ -22,11 +26,15 @@
 "account_plan_none" = "কোনো সক্রিয় প্ল্যান নেই";
 "account_plan_prepaid" = "প্রিপেইড কার্ড প্ল্যান";
 "account_plan_yearly" = "বার্ষিক প্ল্যান";
+"account_privacy" = "গোপনীয়তা নীতি";
+"account_section_about" = "অ্যাপ সম্পর্কে";
 "account_section_account" = "অ্যাকাউন্ট";
 "account_section_help" = "সহায়তা";
+"account_settings" = "সেটিংস";
 "account_signing_out" = "লগ আউট হচ্ছে…";
 "account_status_active" = "সক্রিয়";
 "account_status_expired" = "মেয়াদ শেষ";
+"account_terms" = "ব্যবহারের শর্তাবলি";
 "api_error_account_suspended" = "এই অ্যাকাউন্টটি স্থগিত করা হয়েছে। সাপোর্টে যোগাযোগ করুন।";
 "api_error_bad_server_config" = "সার্ভার এমন কনফিগারেশন পাঠিয়েছে যা অ্যাপ ব্যবহার করতে পারে না। অন্য লোকেশন চেষ্টা করুন।";
 "api_error_bandwidth" = "এই সময়ের জন্য আপনার প্ল্যানের সব ডেটা ব্যবহার হয়ে গেছে।";
@@ -118,11 +126,19 @@
 "devices_this_device" = "এই ডিভাইস";
 "devices_title" = "ডিভাইস";
 "devices_usage" = "%2$ld-টির মধ্যে %1$ld-টি ডিভাইস ব্যবহৃত";
+"ios_auto_connect" = "নিজে থেকে কানেক্ট";
+"ios_auto_connect_note" = "একবার কানেক্ট করার পর ফোন রিস্টার্ট হলে বা নেটওয়ার্ক বদলালে ভিপিএন নিজে থেকে আবার চালু হবে। আপনি ডিসকানেক্ট করলে বন্ধই থাকবে।";
+"ios_section_connection" = "কানেকশন";
+"ios_setting_failed" = "সেটিংটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।";
 "ios_share_logs" = "লগ শেয়ার করুন";
 "ios_tunnel_failed" = "ভিপিএন চালু করা যায়নি। আবার চেষ্টা করুন।";
 "ios_wrong_password" = "পাসওয়ার্ডটি ভুল।";
 "main_tab_home" = "হোম";
 "main_tab_locations" = "লোকেশন";
+"page_accept_both" = "অ্যাকাউন্ট খুললে %1$@ ও %2$@ মেনে নিচ্ছেন।";
+"page_accept_one" = "অ্যাকাউন্ট খুললে %1$@ মেনে নিচ্ছেন।";
+"page_terms_short" = "শর্তাবলি";
+"page_updated" = "শেষ আপডেট: %1$@";
 "routevpn_auto_subtitle" = "সবচেয়ে দ্রুত সার্ভার";
 "routevpn_cancel" = "বাতিল";
 "routevpn_loading" = "লোড হচ্ছে…";
@@ -131,6 +147,7 @@
 "settings_log_viewer_title" = "লগ";
 "settings_logs_summary" = "সাপোর্টের সাথে সমস্যা সমাধানের জন্য";
 "settings_logs_title" = "লগ দেখুন";
+"settings_title" = "সেটিংস";
 "vpn_banner_close" = "এই বার্তা বন্ধ করুন";
 "vpn_button_cancel" = "বাতিল";
 "vpn_button_connect" = "কানেক্ট";

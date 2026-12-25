@@ -56,7 +56,17 @@ enum Demo {
     }
 
     static func arrange(_ main: MainModel) {
-        if screen == "menu" { main.tab = .menu }
+        let pages: [String: MenuPage?] = [
+            "menu": nil, "devices": .devices, "settings": .settings, "faq": .page(.faq), "about": .about
+        ]
+        if let screen = screen, let page = pages[screen] {
+            main.tab = .menu
+            // The menu has to be on screen, and the pages loaded, before it can open one.
+            Task {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                main.menuPage = page
+            }
+        }
         if screen == "locations" { main.showsLocations = true }
     }
 }
@@ -122,6 +132,13 @@ private struct DemoTransport: HTTPTransport {
         case "devices" where request.httpMethod == "POST": return #"{"id":"d1","name":"iPhone"}"#
         case "devices": return """
             [{"id":"d1","name":"iPhone","last_seen_at":"2026-12-20T08:00:00Z"},{"id":"d2","name":"Pixel 8","last_seen_at":"2026-12-18T08:00:00Z"}]
+            """
+        case "faq", "privacy", "terms": return """
+            {"page":"\(path)","version":1,"updated_at":"2026-12-20T10:00:00Z","sections":[
+             {"title":{"en":"How do I connect?","bn":"কীভাবে কানেক্ট করব?"},
+              "text":{"en":"Tap the round button.\\n- Allow the VPN the first time.","bn":"গোল বাটনটি চাপুন।\\n- প্রথমবার ভিপিএনের অনুমতি দিন।"}},
+             {"title":{"en":"Can I choose a country?","bn":"দেশ বেছে নেওয়া যায়?"},
+              "text":{"en":"Yes, under Locations.","bn":"হ্যাঁ, লোকেশন থেকে।"}}]}
             """
         case "connect": return """
             {"id":"c","status":"active","server":{"region_code":"sg","country_code":"SG","city":"Singapore"},"config":{"text":"[Interface]"}}

@@ -16,7 +16,7 @@ struct MainView: View {
             case .home:
                 HomeView(main: main, vpn: vpn, tunnel: main.tunnel) { main.tab = .menu }
             case .menu:
-                NavigationView { MenuView(main: main, vpn: vpn) }.navigationViewStyle(.stack)
+                NavigationView { MenuView(main: main, vpn: vpn, pages: main.pages) }.navigationViewStyle(.stack)
             }
             VStack(spacing: 10) {
                 if let notice = vpn.notice { NoticeBar(vpn: vpn, notice: notice) }
@@ -44,7 +44,10 @@ struct MainView: View {
                 main.tab = .home
                 main.showsLocations = true
             }
-            BarButton(icon: "menu", title: tr("account_menu_title"), selected: main.tab == .menu) { main.tab = .menu }
+            BarButton(icon: "menu", title: tr("account_menu_title"), selected: main.tab == .menu) {
+                main.menuPage = nil
+                main.tab = .menu
+            }
         }
         .padding(.horizontal, 8)
         .frame(minHeight: 66)

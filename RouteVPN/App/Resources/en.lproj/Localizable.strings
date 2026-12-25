@@ -1,4 +1,7 @@
 /* RouteVPN texts. The same keys in every language (scripts/check-strings.py). */
+"about_licences" = "Open-source licences";
+"about_licences_summary" = "Software RouteVPN is built with";
+"about_title" = "About RouteVPN";
 "account_active_until" = "Active until %1$@";
 "account_card_subtitle" = "Prepaid card account";
 "account_card_title" = "Card ••••%1$@";
@@ -14,6 +17,7 @@
 "account_devices" = "Devices";
 "account_devices_usage" = "%1$ld of %2$ld";
 "account_ended_on" = "Ended on %1$@";
+"account_faq" = "FAQ";
 "account_log_out" = "Log out";
 "account_log_out_message" = "The VPN disconnects on this phone and this phone is removed from your account.";
 "account_log_out_title" = "Log out?";
@@ -22,11 +26,15 @@
 "account_plan_none" = "No active plan";
 "account_plan_prepaid" = "Prepaid card plan";
 "account_plan_yearly" = "Yearly plan";
+"account_privacy" = "Privacy Policy";
+"account_section_about" = "About";
 "account_section_account" = "Account";
 "account_section_help" = "Help";
+"account_settings" = "Settings";
 "account_signing_out" = "Logging out…";
 "account_status_active" = "Active";
 "account_status_expired" = "Expired";
+"account_terms" = "Terms of Service";
 "api_error_account_suspended" = "This account is suspended. Please contact support.";
 "api_error_bad_server_config" = "The server sent a configuration the app cannot use. Try another location.";
 "api_error_bandwidth" = "You have used all the data of your plan for this period.";
@@ -118,11 +126,19 @@
 "devices_this_device" = "This device";
 "devices_title" = "Devices";
 "devices_usage" = "%1$ld of %2$ld devices used";
+"ios_auto_connect" = "Connect automatically";
+"ios_auto_connect_note" = "Once you are connected, the VPN comes back by itself when the phone restarts or the network changes. When you disconnect, it stays off.";
+"ios_section_connection" = "Connection";
+"ios_setting_failed" = "Could not save this setting. Please try again.";
 "ios_share_logs" = "Share logs";
 "ios_tunnel_failed" = "Could not start the VPN. Please try again.";
 "ios_wrong_password" = "The password is incorrect.";
 "main_tab_home" = "Home";
 "main_tab_locations" = "Locations";
+"page_accept_both" = "By creating an account you accept the %1$@ and the %2$@.";
+"page_accept_one" = "By creating an account you accept the %1$@.";
+"page_terms_short" = "Terms";
+"page_updated" = "Last updated: %1$@";
 "routevpn_auto_subtitle" = "Fastest server";
 "routevpn_cancel" = "Cancel";
 "routevpn_loading" = "Loading…";
@@ -131,6 +147,7 @@
 "settings_log_viewer_title" = "Logs";
 "settings_logs_summary" = "For troubleshooting with support";
 "settings_logs_title" = "View logs";
+"settings_title" = "Settings";
 "vpn_banner_close" = "Close this message";
 "vpn_button_cancel" = "Cancel";
 "vpn_button_connect" = "Connect";

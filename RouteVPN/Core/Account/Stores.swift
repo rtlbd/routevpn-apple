@@ -71,6 +71,8 @@ final class LocalStore {
         static let snapshot = "account_snapshot"
         static let location = "selected_location"
         static let recent = "recent_locations"
+        static let pages = "app_pages"
+        static let autoConnect = "auto_connect"
     }
 
     private let defaults: UserDefaults
@@ -82,6 +84,21 @@ final class LocalStore {
     var snapshot: AccountSnapshot? {
         get { defaults.data(forKey: Key.snapshot).flatMap { try? JSONDecoder().decode(AccountSnapshot.self, from: $0) } }
         set { defaults.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.snapshot) }
+    }
+
+    /// The pages written in the Core; public, kept after sign-out.
+    var pages: [AppPage: PageContent] {
+        get {
+            let stored = defaults.data(forKey: Key.pages).flatMap { try? JSONDecoder().decode([PageContent].self, from: $0) } ?? []
+            return Dictionary(stored.map { ($0.page, $0) }) { first, _ in first }
+        }
+        set { defaults.set(try? JSONEncoder().encode(Array(newValue.values)), forKey: Key.pages) }
+    }
+
+    /// The VPN comes back by itself after a restart or a network change. Kept after sign-out.
+    var autoConnect: Bool {
+        get { defaults.bool(forKey: Key.autoConnect) }
+        set { defaults.set(newValue, forKey: Key.autoConnect) }
     }
 
     /// AUTO or a region code.
